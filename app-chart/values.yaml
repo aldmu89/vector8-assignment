@@ -1,0 +1,31 @@
+frontend:
+  name: frontend
+  replicaCount: 2
+  image:
+    repository: nginx
+    tag: stable
+  service:
+    type: ClusterIP
+    port: 80
+  resources: {}
+
+backend:
+  name: backend
+  replicaCount: 2
+  image:
+    repository: my-backend-api
+    tag: latest
+  service:
+    type: ClusterIP
+    port: 5000
+  env:
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+  resources: {}
+
+redis:
+  auth:
+    enabled: false
+  master:
+    persistence:
+      enabled: false
